@@ -1,0 +1,11 @@
+# modifizieren von ctnodered, um das dbus.pid Problem zu lösen
+FROM ghcr.io/ct-open-source/ctnodered:latest
+
+# Kopiere das Skript in das Image
+COPY usr_src_node-red_entrypoint_corrected.sh /usr/src/node-red/entrypoint.sh
+
+# Mach das Skript ausführbar
+RUN chmod +x /usr/src/node-red/entrypoint.sh
+
+# restore this config entry??
+CMD ["/bin/sh", "/usr/src/node-red/entrypoint.sh" ]

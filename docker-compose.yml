@@ -1,8 +1,8 @@
-version: '3.6'
-
 services:
   nodered:
-    image: ghcr.io/ct-open-source/ctnodered:latest
+    #image: ghcr.io/ct-open-source/ctnodered:latest
+    # patch the image, using own Dockerfile
+    build: Dockerfile-nodered
     volumes:
       - ./data/nodered:/data
       - /etc/localtime:/etc/localtime
@@ -32,8 +32,8 @@ services:
       - /run/udev:/run/udev:ro
       - /etc/localtime:/etc/localtime
     devices:
-      - "/dev/ttyACM0:/dev/ttyACM0"
-      - "/dev/ttyACM1:/dev/ttyACM1"
+      - "/dev/ttyUSB0:/dev/ttyUSB0"
+      - "/dev/ttyUSB1:/dev/ttyUSB1"
     restart: always
     privileged: true
     ports:
